@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Exploración funcional del desempeño con la Torre de Hanói. Herramienta educativa y experimental."><title>NeuropsicoIA · Torre de Hanói</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><a class="brand" href="./index.html">Neuropsico<span>IA</span></a><span class="tag">Laboratorio de exploración cognitiva</span></header>
+<main id="main">
+  <section class="intro"><p class="eyebrow">EXPLORACIÓN NEUROPSICOLÓGICA · VERSIÓN 0.2</p><h1>Torre de Hanói</h1><p class="lead">Cada movimiento cuenta una parte del proceso.</p><p>Una tarea para explorar la resolución de problemas. Realiza un ensayo, revisa su recorrido y conoce la investigación que lo fundamenta.</p></section>
+  <nav class="tabs" role="tablist" aria-label="Secciones de la Torre de Hanói">
+    <button id="tab-patient" role="tab" aria-selected="true" aria-controls="panel-patient" tabindex="0">Paciente <span>Resolver la tarea</span></button>
+    <button id="tab-results" role="tab" aria-selected="false" aria-controls="panel-results" tabindex="-1">Resultados <span>Explorar el desempeño</span></button>
+    <button id="tab-about" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1">Acerca de la tarea <span>Evidencia y referencias</span></button>
+    <button id="tab-project" role="tab" aria-selected="false" aria-controls="panel-project" tabindex="-1">Acerca del proyecto</button>
+  </nav>
+  <p id="tab-notice" class="small">Herramienta educativa y experimental. No es una prueba clínica validada.</p>
+  <section id="panel-patient" role="tabpanel" aria-labelledby="tab-patient">
+  <div class="workspace">
+    <aside class="panel"><h2>Preparar un ensayo</h2><form id="config">
+      <fieldset id="settings"><legend>Condición de administración</legend>
+      <label for="mode">Tipo de ensayo</label><select id="mode"><option value="evaluation">Evaluación exploratoria</option><option value="practice">Práctica · 2 discos</option></select>
+      <label for="disks">Discos en evaluación</label><select id="disks"><option value="3">3 discos</option><option value="4">4 discos</option><option value="5">5 discos</option></select>
+      <label for="experience">Experiencia previa (opcional)</label><select id="experience"><option value="unspecified">Sin especificar</option><option value="no">No he realizado la tarea</option><option value="yes">Ya he realizado la tarea</option><option value="unsure">No lo recuerdo</option></select>
+      </fieldset><p class="small">La práctica se registra por separado. Repetir la tarea puede cambiar el desempeño.</p>
+      <button class="primary" id="start" type="submit">Iniciar evaluación</button>
+    </form><p id="session-note" class="small">No se solicitan datos personales. Resultados solo en memoria: expórtalos antes de cerrar o recargar.</p></aside>
+    <section class="panel task" aria-labelledby="task-title"><div class="task-heading"><h2 id="task-title">De la torre A a la torre C</h2><span id="phase" class="badge">Preparación</span></div>
+      <div class="instructions"><p><strong>Objetivo:</strong> traslada todos los discos a C.</p><ol><li>Mueve solo el disco superior de una torre.</li><li>Mueve un disco cada vez.</li><li>Nunca coloques uno grande sobre uno pequeño.</li></ol><p>No necesitas hacerlo deprisa. Comienza cuando estés listo.</p></div>
+      <div id="board" class="board" role="group" aria-label="Torres de Hanói"></div>
+      <p class="small">Selecciona origen y destino. Usa clic, toque o Tab y Enter/Espacio. Selecciona de nuevo el origen o pulsa Escape para cancelar.</p>
+      <p id="message" role="status" aria-live="polite">Configura el ensayo y pulsa Iniciar.</p>
+      <div class="actions"><button id="cancel" disabled>Cancelar selección</button><button id="abandon" disabled>Abandonar ensayo</button></div>
+    </section>
+  </div>
+  </section>
+  <section id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+  <div id="no-results" class="panel empty-state"><h2>El recorrido aparece aquí</h2><p>Completa o abandona un ensayo para ver sus movimientos, tiempos e hipótesis de exploración.</p><button data-open-tab="patient">Preparar un ensayo</button></div>
+  <section id="report" class="panel report" hidden aria-labelledby="report-title"><h2 id="report-title" tabindex="-1">Informe descriptivo</h2><p id="report-context"></p><div id="metrics" class="metrics"></div><p id="interpretation"></p>
+    <section class="report-section" aria-labelledby="trajectory-title"><h3 id="trajectory-title">Recorrido hacia la meta</h3><p class="small">Distancia mínima restante después de cada movimiento válido. Una subida describe un alejamiento matemático de la meta, no un signo clínico.</p><div id="trajectory"></div></section>
+    <section class="report-section" aria-labelledby="hypotheses-title"><p class="eyebrow">OBSERVAR · CONTRASTAR · CONTEXTUALIZAR</p><h3 id="hypotheses-title">Orientación para la evaluación</h3><p>Estas hipótesis son preguntas para una evaluación profesional, no un diagnóstico posible ni una estimación de riesgo. No hay puntos de corte validados para esta aplicación.</p><div id="hypotheses" class="hypotheses"></div></section>
+    <details><summary>Secuencia y tiempos entre movimientos válidos</summary><div class="table-scroll"><table><caption>Distancia: mínimo de movimientos restantes calculado sobre las reglas clásicas.</caption><thead><tr><th>Evento</th><th>Disco</th><th>Trayecto</th><th>Tiempo (s)</th><th>Intervalo (s)</th><th>Distancia antes / después</th><th>Observación</th></tr></thead><tbody id="sequence"></tbody></table></div></details>
+    <div class="actions"><button id="json">Exportar JSON</button><button id="csv">Exportar CSV</button><button data-open-tab="patient">Preparar otro ensayo</button></div><p class="small">JSON contiene eventos, resumen y análisis; CSV contiene una fila por evento. Los tiempos incluyen las interrupciones.</p>
+  </section>
+  <section class="panel history"><h2>Ensayos de esta sesión</h2><p class="small">Selecciona un ensayo finalizado para consultar y exportar su informe. Práctica y evaluación conservan registros independientes.</p><div id="history"><p>Aún no hay ensayos finalizados.</p></div></section>
+  </section>
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div class="about-intro panel"><p class="eyebrow">FUNDAMENTACIÓN Y ALCANCE</p><h2>Una tarea, varias demandas cognitivas</h2><p>Hanói consiste en trasladar discos entre tres postes bajo restricciones. Su investigación considera planificación, mantenimiento de reglas, memoria de trabajo, aprendizaje y elección de estrategias. Ningún indicador aislado permite identificar una función alterada.</p><div class="about-grid"><div><h3>Qué hacemos aquí</h3><p>Práctica de 2 discos y evaluación exploratoria de 3–5 discos, inicio explícito, reglas visibles y registro de intentos. Sin límite de tiempo ni ayudas de solución durante el ensayo.</p></div><div><h3>Qué permite el registro</h3><p>Describir acciones e intervalos y formular preguntas. La evaluación clínica requiere historia, contexto, otras medidas y juicio profesional. No convertimos movimientos en diagnósticos o localizaciones cerebrales.</p></div></div></div>
+    <details class="panel protocol"><summary>Guía de aplicación de esta versión</summary><ol><li>Configura el ensayo antes de comenzar. La práctica es opcional y queda separada.</li><li>Comprueba que la persona entiende las tres reglas y puede seleccionar las torres. No enseñes la solución.</li><li>Inicia cuando esté lista. No hay cronómetro visible ni exigencia de rapidez.</li><li>Si se abandona, el resultado queda incompleto; el exceso sobre el mínimo no se calcula.</li><li>Revisa interrupciones, exposición previa, interfaz y secuencia antes de interpretar. La lectura de esta pestaña se registra como exposición previa.</li></ol><p>Es un protocolo propio, no el manual de BANFE ni una reproducción de TOH-R. Disponemos del artículo de TOH-R, pero no de un manual clínico completo. No se trasladan baremos de otras versiones.</p></details>
+    <div class="section-heading"><div><p class="eyebrow">BIBLIOTECA COMENTADA</p><h2>Qué encontraron los estudios</h2></div><span id="study-count" class="badge"></span></div>
+    <p class="small">Síntesis de originales disponibles. Cada ficha indica muestra, método, hallazgo, límite y páginas consultadas. Los enlaces abren las fuentes originales; los PDF no se redistribuyen con la web.</p>
+    <label for="study-filter">Filtrar por tema</label><select id="study-filter"><option value="all">Todos los estudios</option></select>
+    <div id="studies" class="studies"></div>
+    <section class="panel source-limits"><h2>Lo que aún falta</h2><p>Ocho DOI de la lista inicial siguen sin PDF verificado. No se extraen resultados de ellos. La validez psicométrica, fiabilidad y utilidad clínica de NeuropsicoIA necesitan estudios propios; las pruebas del software solo verifican su funcionamiento.</p></section>
+  </section>
+  <section id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
+    <div class="about-intro panel"><h2>Acerca del proyecto</h2>
+      <p>NeuropsicoIA es un proyecto académico desarrollado con inteligencia artificial por el Dr. Enver Oruro para la clase «Neuropsicología e Inteligencia Artificial», del curso de Neuropsicología del pregrado de Psicología, coordinado por la Dra. Grace Pardo, de la Universidad Continental, sede Cusco, Perú.</p>
+      <p>Su finalidad es demostrar las posibilidades de la IA en el desarrollo de herramientas de exploración neuropsicológica. Es un proyecto académico en continuo desarrollo, no validado para el diagnóstico clínico.</p>
+      <p>Presentación: 2 de diciembre de 2026, 10:20 h, Cusco, Perú.</p>
+    </div>
+  </section>
+</main><footer>NeuropsicoIA · Educación e investigación · Sin cuentas ni envío de resultados</footer>
+<noscript>Activa JavaScript para realizar la tarea. No se envían datos a un servidor.</noscript>
+</body></html>
